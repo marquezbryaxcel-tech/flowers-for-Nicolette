@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Garden</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at bottom, #160018, #000);
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* GARDEN */
+.garden {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 450px;
+}
+
+/* STEM */
+.stem {
+    position: absolute;
+    bottom: 0;
+    width: 6px;
+    height: 0;
+    background: linear-gradient(to top, #7a1d3a, #c0567a);
+    animation: growStem 3s ease-out forwards;
+}
+
+/* LEAVES */
+.leaf {
+    position: absolute;
+    width: 35px;
+    height: 18px;
+    background: #a83b60;
+    border-radius: 50%;
+    opacity: 0;
+    animation: showLeaf 1.5s ease forwards;
+}
+.leaf.left { left: -28px; transform: rotate(-35deg); }
+.leaf.right { right: -28px; transform: rotate(35deg); }
+
+/* FLOWER */
+.flower {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    bottom: 260px;
+    transform: translateX(-50%) scale(0);
+    animation: bloom 2.5s ease-out forwards;
+    animation-delay: 2.5s;
+}
+
+.petal {
+    position: absolute;
+    width: 40px;
+    height: 70px;
+    background: radial-gradient(circle at top, #ffd1dc, #ff7fa5);
+    border-radius: 50%;
+    top: 15px;
+    left: 30px;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 0 8px rgba(255,120,160,0.7));
+}
+.petal:nth-child(1){transform:rotate(0deg);}
+.petal:nth-child(2){transform:rotate(72deg);}
+.petal:nth-child(3){transform:rotate(144deg);}
+.petal:nth-child(4){transform:rotate(216deg);}
+.petal:nth-child(5){transform:rotate(288deg);}
+
+.center {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    background: #ffb3c6;
+    border-radius: 50%;
+    top: 37px;
+    left: 37px;
+    box-shadow: 0 0 18px rgba(255,180,200,1);
+}
+
+/* TEXT */
+.text {
+    position: absolute;
+    top: 40px;
+    width: 100%;
+    text-align: center;
+    font-size: 30px;
+    color: #ffd6e5;
+    opacity: 0;
+    animation: fadeIn 2s ease forwards;
+    animation-delay: 5.5s;
+    text-shadow: 0 0 18px rgba(255,150,190,0.9);
+}
+
+/* FIRELIES */
+.firefly {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #ffeaa7;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #ffeaa7;
+    animation: floatFly 6s linear infinite;
+}
+
+/* HEARTS */
+.heart {
+    position: absolute;
+    color: pink;
+    font-size: 18px;
+    opacity: 0.8;
+    animation: floatHeart 6s linear infinite;
+    text-shadow: 0 0 10px rgba(255,150,190,0.9);
+}
+
+/* ANIMATIONS */
+@keyframes growStem { to { height: 260px; } }
+@keyframes showLeaf { to { opacity: 1; } }
+@keyframes bloom { to { transform: translateX(-50%) scale(1); } }
+@keyframes fadeIn { to { opacity: 1; } }
+
+@keyframes floatFly {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-200px) translateX(80px); opacity: 0; }
+}
+
+@keyframes floatHeart {
+    from { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    to { transform: translateY(-300px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="garden">
+
+    <!-- FLOWER 1 -->
+    <div class="stem" style="left: 40%;">
+        <div class="leaf left" style="top: 130px; animation-delay:1.7s;"></div>
+        <div class="leaf right" style="top: 190px; animation-delay:2s;"></div>
+    </div>
+    <div class="flower" style="left:40%;">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+    </div>
+
+    <!-- FLOWER 2 -->
+    <div class="stem" style="left: 50%; animation-delay:.5s;">
+        <div class="leaf left" style="top: 140px; animation-delay:1.9s;"></div>
+        <div class="leaf right" style="top: 210px; animation-delay:2.2s;"></div>
+    </div>
+    <div class="flower" style="left:50%;">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+    </div>
+
+    <!-- FLOWER 3 -->
+    <div class="stem" style="left: 60%; animation-delay:.8s;">
+        <div class="leaf left" style="top: 120px; animation-delay:2.1s;"></div>
+        <div class="leaf right" style="top: 185px; animation-delay:2.4s;"></div>
+    </div>
+    <div class="flower" style="left:60%;">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+    </div>
+
+    <div class="text">Will you be my Valentine? 💖</div>
+</div>
+
+<script>
+/* Fireflies */
+for (let i = 0; i < 20; i++) {
+    const f = document.createElement("div");
+    f.className = "firefly";
+    f.style.left = Math.random() * 100 + "%";
+    f.style.bottom = Math.random() * 200 + "px";
+    f.style.animationDuration = 4 + Math.random() * 4 + "s";
+    document.body.appendChild(f);
+}
+
+/* Floating Hearts */
+for (let i = 0; i < 15; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤";
+    h.style.left = Math.random() * 100 + "%";
+    h.style.bottom = "-20px";
+    h.style.fontSize = 14 + Math.random() * 20 + "px";
+    h.style.animationDuration = 4 + Math.random() * 4 + "s";
+    document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
